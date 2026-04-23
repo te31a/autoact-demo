@@ -11,11 +11,11 @@
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <style>
-  html,body{margin:0;padding:0;background:#F5F5F7;font-family:'Inter',-apple-system,sans-serif;height:100%;width:100%;overflow:hidden;}
+  html,body{margin:0;padding:0;background:#F5F5F7;font-family:'Inter',-apple-system,sans-serif;min-height:100%;width:100%;overflow-x:hidden;}
   body{display:block;}
   *::-webkit-scrollbar{width:0;height:0;}
   .phone-shell{}
-  .scr{position:absolute;inset:0;overflow:hidden;border-radius:0;background:#F5F5F7;}
+  .scr{position:relative;min-height:100dvh;overflow:visible;border-radius:0;background:#F5F5F7;}
   .no-scrollbar::-webkit-scrollbar{display:none;}
   .fadein{animation:fi .3s ease;}
   @keyframes fi{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
@@ -269,7 +269,7 @@ function Register() {
         </div>
         <h1 style={{fontSize:26,fontWeight:700,margin:0,letterSpacing:-.4}}>{steps[step]}</h1>
       </div>
-      <div style={{padding:'20px 20px 120px',overflow:'auto',maxHeight:640}} className="no-scrollbar">
+      <div style={{padding:'20px 20px 120px',overflow:'visible'}} className="no-scrollbar">
         {step===0 && (
           <div style={{display:'flex',flexDirection:'column',gap:12}}>
             <Field label="Email" val={form.email} onCh={v=>setForm({...form,email:v})} placeholder="you@company.ru"/>
@@ -329,7 +329,7 @@ function BottomNav() {
     {k:'profile', icon:'ri-user-3-line', label:t.tabProfile},
   ];
   return (
-    <nav style={{position:'absolute',bottom:0,left:0,right:0,background:'rgba(255,255,255,.94)',backdropFilter:'blur(20px)',borderTop:'.5px solid rgba(0,0,0,.08)',display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',zIndex:30,paddingBottom:22}}>
+    <nav style={{position:'fixed',bottom:0,left:0,right:0,background:'rgba(255,255,255,.94)',backdropFilter:'blur(20px)',borderTop:'.5px solid rgba(0,0,0,.08)',display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',zIndex:30,paddingBottom:'max(env(safe-area-inset-bottom,0px),16px)'}}>
       {items.map(it=>{
         const active = screen===it.k
           || (it.k==='feed' && ['newRemark','editRemark','viewRemark'].includes(screen))
@@ -451,7 +451,7 @@ function NewRemark() {
         <h2 style={{margin:0,fontSize:17,fontWeight:600,flex:1}}>Новое замечание</h2>
         <button onClick={()=>canSave&&nav('editRemark',{id:'new'})} disabled={!canSave} style={{background:'none',border:'none',color:canSave?PRIMARY:'#d1d5db',fontSize:15,fontWeight:600,cursor:'pointer'}}>Оформить</button>
       </div>
-      <div style={{padding:'10px 20px 120px',overflow:'auto',maxHeight:640}} className="no-scrollbar">
+      <div style={{padding:'10px 20px 120px',overflow:'visible'}} className="no-scrollbar">
         <div style={{background:'#fff',borderRadius:16,padding:14,marginBottom:12}}>
           <div style={{fontSize:13,color:'#6b7280',marginBottom:10,fontWeight:500}}>Фото ({photos.length})</div>
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
@@ -544,7 +544,7 @@ function EditRemark() {
         <button onClick={()=>nav('feed')} style={{width:36,height:36,borderRadius:18,background:'#fff',border:'none',cursor:'pointer'}}><i className="ri-arrow-left-line"/></button>
         <h2 style={{margin:0,fontSize:17,fontWeight:600}}>Оформление</h2>
       </div>
-      <div style={{padding:'0 20px 140px',overflow:'auto',maxHeight:660}} className="no-scrollbar">
+      <div style={{padding:'0 20px 140px',overflow:'visible'}} className="no-scrollbar">
         {existing && (
           <div style={{background:'#fff',borderRadius:14,padding:14,marginBottom:12,display:'flex',gap:10}}>
             {existing.photo && <div style={{width:70,height:70,borderRadius:10,overflow:'hidden',flexShrink:0}}><PhotoPlaceholder kind={existing.photo} h={70}/></div>}
@@ -751,7 +751,7 @@ function RunChecklist() {
           <div className="progress-fill" style={{height:'100%',width:pct+'%',background:pct===100?'#10b981':PRIMARY}}/>
         </div>
       </div>
-      <div style={{padding:'14px 16px 140px',overflow:'auto',maxHeight:600}} className="no-scrollbar">
+      <div style={{padding:'14px 16px 140px',overflow:'visible'}} className="no-scrollbar">
         {items.map((sec, si) => (
           <div key={si} style={{marginBottom:18}}>
             <div style={{fontSize:12,color:'#6b7280',fontWeight:600,textTransform:'uppercase',letterSpacing:.5,marginBottom:8,paddingLeft:6}}>{sec.section}</div>
@@ -897,7 +897,7 @@ function CreateAct() {
         <button onClick={()=>nav('acts')} style={{width:36,height:36,borderRadius:18,background:'#fff',border:'none',cursor:'pointer'}}><i className="ri-arrow-left-line"/></button>
         <h2 style={{margin:0,fontSize:17,fontWeight:600}}>Новый акт</h2>
       </div>
-      <div style={{padding:'0 20px 140px',overflow:'auto',maxHeight:660}} className="no-scrollbar">
+      <div style={{padding:'0 20px 140px',overflow:'visible'}} className="no-scrollbar">
         <SectionTitle>Основное</SectionTitle>
         <div style={{background:'#fff',borderRadius:14,padding:12,marginBottom:14}}>
           <div style={{padding:'6px 8px 10px',borderBottom:'1px solid #f3f4f6',marginBottom:10,fontSize:12,color:'#6b7280',display:'flex',justifyContent:'space-between'}}>
@@ -947,7 +947,7 @@ function ViewAct() {
         <button style={{width:32,height:32,borderRadius:16,background:'rgba(255,255,255,.1)',border:'none',color:'#fff',cursor:'pointer'}}><i className="ri-download-line"/></button>
         <button style={{width:32,height:32,borderRadius:16,background:'rgba(255,255,255,.1)',border:'none',color:'#fff',cursor:'pointer'}}><i className="ri-share-line"/></button>
       </div>
-      <div style={{padding:16,overflow:'auto',maxHeight:720}} className="no-scrollbar">
+      <div style={{padding:16,overflow:'visible'}} className="no-scrollbar">
         <div style={{background:'#fff',padding:'24px 22px',fontFamily:'Times,serif',fontSize:11,lineHeight:1.5,color:'#000',boxShadow:'0 4px 20px rgba(0,0,0,.1)',textAlign:'justify'}}>
           <div style={{textAlign:'center',marginBottom:18}}>
             <div style={{fontSize:13,fontWeight:700,textTransform:'uppercase',letterSpacing:.5}}>Акт осмотра № {act.id.split('-').pop()}</div>
@@ -1004,7 +1004,7 @@ function Profile() {
       <div style={{padding:'14px 20px 8px'}}>
         <h1 style={{fontSize:32,fontWeight:700,margin:0,letterSpacing:-.6}}>Профиль</h1>
       </div>
-      <div style={{padding:'10px 20px 100px',overflow:'auto',maxHeight:700}} className="no-scrollbar">
+      <div style={{padding:'10px 20px 100px',overflow:'visible'}} className="no-scrollbar">
         <div style={{background:'#fff',borderRadius:14,padding:16,display:'flex',alignItems:'center',gap:12,marginBottom:14}}>
           <div style={{width:56,height:56,borderRadius:28,background:'linear-gradient(135deg,#D42F2F,#a41717)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,fontWeight:700}}>АП</div>
           <div style={{flex:1,minWidth:0}}>
@@ -1130,7 +1130,7 @@ function Subscription() {
         <button onClick={()=>nav('profile')} style={{width:36,height:36,borderRadius:18,background:'#fff',border:'none',cursor:'pointer'}}><i className="ri-arrow-left-line"/></button>
         <h2 style={{margin:0,fontSize:17,fontWeight:600}}>Подписка</h2>
       </div>
-      <div style={{padding:'0 20px 120px',overflow:'auto',maxHeight:680}} className="no-scrollbar">
+      <div style={{padding:'0 20px 120px',overflow:'visible'}} className="no-scrollbar">
         <div style={{padding:18,background:'linear-gradient(135deg,#111,#1f2937)',borderRadius:18,color:'#fff',marginBottom:14,position:'relative',overflow:'hidden'}}>
           <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:10,fontSize:12,opacity:.8}}><i className="ri-vip-crown-line" style={{color:'#f59e0b',fontSize:18}}/> ТЕКУЩИЙ ПЛАН</div>
           <div style={{fontSize:22,fontWeight:700}}>Премиум · 3 месяца</div>
@@ -1217,7 +1217,7 @@ function Admin() {
           <button key={k} onClick={()=>setTab(k)} style={{padding:'6px 10px',borderRadius:8,border:'none',background:tab===k?PRIMARY:'transparent',color:tab===k?'#fff':'#9ca3af',fontSize:11,fontWeight:500,cursor:'pointer',whiteSpace:'nowrap',display:'flex',alignItems:'center',gap:5}}><i className={i}/>{l}</button>
         ))}
       </div>
-      <div style={{padding:12,paddingBottom:60,maxHeight:680,overflow:'auto'}} className="no-scrollbar">
+      <div style={{padding:12,paddingBottom:60,overflow:'visible'}} className="no-scrollbar">
         {tab==='dash' && (
           <>
             <div style={{display:'flex',gap:8,marginBottom:10,overflowX:'auto'}} className="no-scrollbar">
@@ -1397,7 +1397,7 @@ function App() {
     profile:<Profile/>, categories:<Categories/>, settings:<Settings/>, subscription:<Subscription/>, branding:<Branding/>, admin:<Admin/>,
   };
   return (
-    <div style={{position:'relative',width:'100vw',height:'100dvh',background:'#F5F5F7',borderRadius:0,overflow:'hidden'}} className="phone-shell" data-screen-label={'01 '+screen}>
+    <div style={{position:'relative',width:'100%',minHeight:'100dvh',background:'#F5F5F7',borderRadius:0}} className="phone-shell" data-screen-label={'01 '+screen}>
       {screens[screen] || <Feed/>}
       {toast && (
         <div style={{position:'absolute',top:70,left:20,right:20,padding:'12px 14px',background:toast.type==='error'?'#fee2e2':'rgba(17,24,39,.94)',color:toast.type==='error'?'#b91c1c':'#fff',borderRadius:12,fontSize:13,zIndex:100,display:'flex',alignItems:'center',gap:8,backdropFilter:'blur(16px)',boxShadow:'0 10px 30px rgba(0,0,0,.3)'}}>
